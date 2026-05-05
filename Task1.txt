@@ -1,0 +1,3 @@
+Для исследования возьмем человеческий ген белка Bcl2L1 (Bcl2-like 1, он же Bcl-x) c NCBI. Через NCBI-orthologs выберем все гены, проверенные экспериментально (NP, но не XP).
+Используем awk, чтобы изменить названия последовательностей:
+awk '/^>/{match($0,/\[organism=([^]]*)/);s=substr($0,RSTART+10,RLENGTH-10);gsub(/ /,"_",s);id=$1;sub(/^>/,"",id);print ">" s "_" id;next}1' protein.faa > renamed.faa
